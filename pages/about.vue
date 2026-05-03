@@ -30,9 +30,27 @@ const principles = [
 ]
 
 const team = [
-  { name: 'Avery Lin',   role: 'Design lead',      avatar: 'https://i.pravatar.cc/120?img=15' },
-  { name: 'Marco Reyes', role: 'Engineering lead', avatar: 'https://i.pravatar.cc/120?img=33' },
-  { name: 'Hana Okafor', role: 'Brand & writing',  avatar: 'https://i.pravatar.cc/120?img=47' }
+  {
+    name: 'Avery Lin',
+    role: 'Design lead',
+    bio: '10 years crafting identities and interfaces for startups and scale-ups.',
+    avatar: 'https://i.pravatar.cc/120?img=15',
+    social: { twitter: '#', github: '#' }
+  },
+  {
+    name: 'Marco Reyes',
+    role: 'Engineering lead',
+    bio: 'Full-stack engineer obsessed with performance, accessibility, and clean architecture.',
+    avatar: 'https://i.pravatar.cc/120?img=33',
+    social: { github: '#', linkedin: '#' }
+  },
+  {
+    name: 'Hana Okafor',
+    role: 'Brand & writing',
+    bio: 'Brand strategist and copywriter who makes complicated things feel simple.',
+    avatar: 'https://i.pravatar.cc/120?img=47',
+    social: { twitter: '#', linkedin: '#' }
+  }
 ]
 </script>
 
@@ -59,16 +77,40 @@ const team = [
       </UPageSection>
 
       <UPageSection title="The team" description="Three people, full-time.">
-        <UPageGrid>
-          <UUser
-            v-for="m in team"
-            :key="m.name"
-            :name="m.name"
-            :description="m.role"
-            :avatar="{ src: m.avatar, alt: m.name }"
-            size="xl"
-          />
-        </UPageGrid>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <UCard v-for="m in team" :key="m.name" class="text-center">
+            <UAvatar :src="m.avatar" :alt="m.name" size="2xl" class="mx-auto" />
+            <h3 class="mt-4 font-semibold text-lg">{{ m.name }}</h3>
+            <p class="mt-1 text-sm text-(--ui-text-muted)">{{ m.role }}</p>
+            <p class="mt-2 text-sm text-(--ui-text-muted)">{{ m.bio }}</p>
+            <div class="mt-4 flex justify-center gap-3">
+              <UButton
+                v-if="m.social.twitter"
+                :to="m.social.twitter"
+                icon="i-simple-icons-x"
+                variant="ghost"
+                size="sm"
+                aria-label="Twitter"
+              />
+              <UButton
+                v-if="m.social.github"
+                :to="m.social.github"
+                icon="i-simple-icons-github"
+                variant="ghost"
+                size="sm"
+                aria-label="GitHub"
+              />
+              <UButton
+                v-if="m.social.linkedin"
+                :to="m.social.linkedin"
+                icon="i-simple-icons-linkedin"
+                variant="ghost"
+                size="sm"
+                aria-label="LinkedIn"
+              />
+            </div>
+          </UCard>
+        </div>
       </UPageSection>
     </UPageBody>
   </UContainer>

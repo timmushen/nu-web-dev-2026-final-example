@@ -73,7 +73,7 @@ const ctas = [
     </UPageSection>
 
     <UPageSection title="Where to next?">
-      <UPageGrid>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <UPageCTA
           v-for="c in ctas"
           :key="c.title"
@@ -88,7 +88,7 @@ const ctas = [
             </UButton>
           </template>
         </UPageCTA>
-      </UPageGrid>
+      </div>
     </UPageSection>
   </UContainer>
 </template>
